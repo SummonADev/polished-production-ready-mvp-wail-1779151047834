@@ -1,97 +1,58 @@
-// ============================================================
-// Bark & Bow — Shared TypeScript Types
-// ============================================================
+export type PetSize = 'small' | 'medium' | 'large' | 'extra-large';
+export type CoatType = 'short' | 'medium' | 'long' | 'curly' | 'double' | 'wire';
+export type ServiceFrequency = 'weekly' | 'biweekly' | 'monthly' | 'quarterly' | 'as-needed';
 
-export type UserRole = 'couple' | 'planner' | 'other';
-
-export type PainPoint =
-  | 'logistics'
-  | 'grooming'
-  | 'behavior'
-  | 'formalwear'
-  | 'transport'
-  | 'all';
-
-export interface OnboardingData {
-  name: string;
-  email: string;
-  role: UserRole;
-  painPoint: PainPoint;
-  eventDate: string;
-  dogName: string;
-  dogBreed: string;
-  goal: string;
-}
-
-export interface DogProfile {
-  id: string;
-  name: string;
+export interface UserProfile {
+  petName: string;
   breed: string;
-  weight: string;
-  temperament: string;
-  photoUrl: string;
+  size: PetSize;
+  coatType: CoatType;
+  age: string;
+  ownerName: string;
+  email: string;
+  phone?: string;
+  notes?: string;
+  frequency?: ServiceFrequency;
+  createdAt: string;
 }
 
-export interface EventPackage {
+export interface Appointment {
   id: string;
+  service: string;
+  date: string;
+  status: string;
+  petName: string;
+}
+
+export interface GroomingStyle {
+  id: string;
+  name: string;
+  emoji: string;
+  description: string;
+  price: number;
+  suitableFor: string[];
+  duration: number;
+}
+
+export interface Review {
+  id: string;
+  author: string;
+  petName: string;
+  rating: number;
+  text: string;
+  service: string;
+  date: string;
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface PricingTier {
   name: string;
   price: number;
+  description: string;
   features: string[];
-  highlight?: boolean;
-}
-
-export interface BookingOrder {
-  id: string;
-  userId: string;
-  packageId: string;
-  packageName: string;
-  dogName: string;
-  eventDate: string;
-  status: 'pending' | 'confirmed' | 'grooming' | 'ready' | 'completed';
-  createdAt: string;
-  styleRecommendation: StyleRecommendation | null;
-}
-
-export interface StyleRecommendation {
-  style: string;
-  fabric: string;
-  color: string;
-  accessories: string[];
-  notes: string;
-  imageEmoji: string;
-}
-
-export interface WaitlistEntry {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  eventDate: string;
-  message: string;
-  createdAt: string;
-}
-
-export interface SurveyResponse {
-  id: string;
-  email: string;
-  biggestChallenge: string;
-  heardAbout: string;
-  pricePoint: string;
-  additionalNotes: string;
-  createdAt: string;
-}
-
-export interface AnalyticsEvent {
-  event: string;
-  timestamp: string;
-  data?: Record<string, string>;
-}
-
-export interface AppState {
-  onboarding: OnboardingData | null;
-  orders: BookingOrder[];
-  waitlistEntries: WaitlistEntry[];
-  surveyResponses: SurveyResponse[];
-  analyticsEvents: AnalyticsEvent[];
-  currentUser: OnboardingData | null;
+  highlighted?: boolean;
 }

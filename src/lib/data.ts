@@ -1,177 +1,198 @@
-import type { EventPackage, DogProfile, StyleRecommendation } from '@/types';
+import { GroomingStyle, Review, FAQ, PricingTier } from '@/types';
 
-export const PACKAGES: EventPackage[] = [
+export const GROOMING_STYLES: GroomingStyle[] = [
   {
-    id: 'classic',
-    name: 'Classic Bow',
-    price: 595,
-    features: [
-      'Custom-fitted tuxedo or gown',
-      'Professional handler (4 hrs)',
-      'Pre-event grooming session',
-      'Ceremony escort & staging',
-      'Post-ceremony care & transport coordination',
-    ],
+    id: 'bath-brush',
+    name: 'Bath & Brush',
+    emoji: '🛁',
+    description: 'Full bath, blow dry, and brush out for a fresh, fluffy finish.',
+    price: 45,
+    suitableFor: ['all'],
+    duration: 60,
   },
   {
-    id: 'premiere',
-    name: 'Premiere Paw',
-    price: 1195,
-    highlight: true,
-    features: [
-      'Everything in Classic Bow',
-      'Professional photo shoot (1 hr)',
-      'Custom monogrammed accessories',
-      'Dedicated handler all day (8 hrs)',
-      'Premium grooming & blow-dry styling',
-      'Refrigerated treat box & water station',
-    ],
+    id: 'full-groom',
+    name: 'Full Groom',
+    emoji: '✂️',
+    description: 'Bath, haircut, nail trim, ear cleaning, and more.',
+    price: 75,
+    suitableFor: ['medium', 'large'],
+    duration: 120,
   },
   {
-    id: 'royal',
-    name: 'Royal Fetch',
-    price: 2495,
-    features: [
-      'Everything in Premiere Paw',
-      'Two handlers (full event day)',
-      'Video highlight reel (60 sec)',
-      'Bespoke outfit — 3 design consultations',
-      'Anxiety & behavioral assessment',
-      'Doggy after-party coordination',
-    ],
+    id: 'puppy-first',
+    name: 'Puppy First Groom',
+    emoji: '🐶',
+    description: 'Gentle intro grooming for puppies under 6 months.',
+    price: 40,
+    suitableFor: ['small'],
+    duration: 45,
+  },
+  {
+    id: 'de-shed',
+    name: 'De-Shedding Treatment',
+    emoji: '🌀',
+    description: 'Reduce shedding up to 80% with our deep treatment.',
+    price: 65,
+    suitableFor: ['double', 'large'],
+    duration: 90,
+  },
+  {
+    id: 'spa',
+    name: 'Spa Package',
+    emoji: '💆',
+    description: 'Premium bath, massage, teeth brushing, and paw balm.',
+    price: 95,
+    suitableFor: ['all'],
+    duration: 150,
+  },
+  {
+    id: 'nail-trim',
+    name: 'Nail Trim',
+    emoji: '💅',
+    description: 'Quick and stress-free nail trimming.',
+    price: 18,
+    suitableFor: ['all'],
+    duration: 20,
+  },
+  {
+    id: 'teeth',
+    name: 'Teeth Brushing',
+    emoji: '🦷',
+    description: 'Freshen breath and support dental health.',
+    price: 15,
+    suitableFor: ['all'],
+    duration: 15,
+  },
+  {
+    id: 'ear-clean',
+    name: 'Ear Cleaning',
+    emoji: '👂',
+    description: 'Gentle ear flush and cleaning to prevent infections.',
+    price: 20,
+    suitableFor: ['all'],
+    duration: 20,
   },
 ];
 
-export const SAMPLE_DOG_PROFILES: DogProfile[] = [
+export const REVIEWS: Review[] = [
   {
     id: '1',
-    name: 'Winston',
-    breed: 'Golden Retriever',
-    weight: '68 lbs',
-    temperament: 'Friendly, gentle, easily excited',
-    photoUrl: '',
+    author: 'Sarah M.',
+    petName: 'Luna',
+    rating: 5,
+    text: 'Luna came home looking absolutely gorgeous! The team was so gentle and she seemed relaxed the entire time.',
+    service: 'Full Groom',
+    date: '2024-12-01',
   },
   {
     id: '2',
-    name: 'Duchess',
-    breed: 'French Bulldog',
-    weight: '28 lbs',
-    temperament: 'Calm, social, loves attention',
-    photoUrl: '',
+    author: 'James K.',
+    petName: 'Biscuit',
+    rating: 5,
+    text: 'Best grooming experience we\'ve had. Biscuit\'s coat has never looked better!',
+    service: 'De-Shedding Treatment',
+    date: '2024-11-20',
+  },
+  {
+    id: '3',
+    author: 'Priya L.',
+    petName: 'Mochi',
+    rating: 5,
+    text: 'The spa package is worth every penny. Mochi was pampered from head to tail.',
+    service: 'Spa Package',
+    date: '2024-11-15',
+  },
+  {
+    id: '4',
+    author: 'Tom R.',
+    petName: 'Rex',
+    rating: 4,
+    text: 'Great service, on time and professional. Rex didn\'t even fuss!',
+    service: 'Bath & Brush',
+    date: '2024-10-30',
+  },
+  {
+    id: '5',
+    author: 'Anna B.',
+    petName: 'Daisy',
+    rating: 5,
+    text: 'Daisy\'s first groom went perfectly. The stylists were so patient with her.',
+    service: 'Puppy First Groom',
+    date: '2024-10-18',
+  },
+  {
+    id: '6',
+    author: 'Carlos F.',
+    petName: 'Bruno',
+    rating: 5,
+    text: 'Outstanding! Bruno looked like a show dog after his full groom.',
+    service: 'Full Groom',
+    date: '2024-09-22',
   },
 ];
 
-export const STYLE_TEMPLATES: Record<string, StyleRecommendation> = {
-  large_tuxedo: {
-    style: 'Black Tie Tuxedo',
-    fabric: 'Italian wool blend',
-    color: 'Midnight black with ivory lapels',
-    accessories: ['Satin bow tie', 'Pocket square', 'Engraved collar tag'],
-    notes:
-      'Perfect for larger breeds. Structured jacket with breathable lining ensures comfort during long ceremonies.',
-    imageEmoji: '🐕',
+export const FAQS: FAQ[] = [
+  {
+    question: 'How long does a grooming session take?',
+    answer: 'Sessions range from 20 minutes for a nail trim to 2.5 hours for a full spa package, depending on breed and coat condition.',
   },
-  small_suit: {
-    style: 'Slim-Fit Ceremony Suit',
-    fabric: 'Lightweight cotton-linen',
-    color: 'Champagne with blush accents',
-    accessories: ['Floral collar wreath', 'Satin ribbon leash', 'Pearl buttons'],
-    notes:
-      'Tailored for small to medium breeds. The open chest design keeps your pup cool and comfortable.',
-    imageEmoji: '🐩',
+  {
+    question: 'Do you handle anxious or nervous pets?',
+    answer: 'Absolutely! Our groomers are trained in fear-free techniques and take extra time with anxious pets to ensure they feel safe.',
   },
-  floral_dress: {
-    style: 'Garden Party Gown',
-    fabric: 'Silk charmeuse',
-    color: 'Blush pink with ivory floral embroidery',
-    accessories: [
-      'Tulle overlay skirt',
-      'Crystal-studded collar',
-      'Floral headpiece',
+  {
+    question: 'What products do you use?',
+    answer: 'We use only pet-safe, hypoallergenic shampoos and conditioners. We can accommodate pets with specific sensitivities — just let us know.',
+  },
+  {
+    question: 'How often should I groom my pet?',
+    answer: 'It depends on the breed and coat type. Short-haired dogs may only need grooming every 2–3 months, while long-haired breeds benefit from monthly visits.',
+  },
+  {
+    question: 'Do I need an appointment?',
+    answer: 'Yes, appointments are recommended to ensure availability. Walk-ins are welcome when space permits.',
+  },
+  {
+    question: 'What if my pet has a medical condition?',
+    answer: 'Please inform us of any medical conditions or medications before your appointment so we can tailor the session appropriately.',
+  },
+];
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    name: 'Basic',
+    price: 45,
+    description: 'Perfect for regular maintenance.',
+    features: [
+      'Bath & blow dry',
+      'Brush out',
+      'Nail trim',
+      'Ear check',
     ],
-    notes:
-      'An elegant gown for female pups. Lightweight and flowy, ideal for outdoor ceremonies.',
-    imageEmoji: '🎀',
   },
-  classic_bow: {
-    style: 'Classic Bow Tie & Vest',
-    fabric: 'Wool herringbone',
-    color: 'Navy blue with gold trim',
-    accessories: [
-      'Matching bow tie',
-      'Formal vest',
-      'Brass-clasp collar',
+  {
+    name: 'Standard',
+    price: 75,
+    description: 'Full grooming for a salon-fresh look.',
+    features: [
+      'Everything in Basic',
+      'Full haircut & styling',
+      'Ear cleaning',
+      'Bandana or bow',
     ],
-    notes:
-      'Timeless and easy to fit. Great for all breeds, especially those who prefer minimal coverage.',
-    imageEmoji: '🎩',
-  },
-};
-
-type BreedSize = 'small' | 'medium' | 'large';
-
-function getBreedSize(breed: string): BreedSize {
-  const small = ['chihuahua', 'pomeranian', 'maltese', 'yorkshire', 'shih tzu', 'french bulldog', 'pug', 'dachshund'];
-  const large = ['golden retriever', 'labrador', 'german shepherd', 'husky', 'great dane', 'bernese', 'rottweiler', 'doberman'];
-  const lower = breed.toLowerCase();
-  if (small.some((s) => lower.includes(s))) return 'small';
-  if (large.some((s) => lower.includes(s))) return 'large';
-  return 'medium';
-}
-
-export function generateStyleRecommendation(
-  dogName: string,
-  breed: string,
-  weddingTheme: string
-): StyleRecommendation {
-  const size = getBreedSize(breed);
-  const theme = weddingTheme.toLowerCase();
-
-  if (theme.includes('garden') || theme.includes('floral') || theme.includes('outdoor')) {
-    const rec = { ...STYLE_TEMPLATES.floral_dress };
-    rec.notes = `For ${dogName}: ` + rec.notes;
-    return rec;
-  }
-  if (theme.includes('classic') || theme.includes('black tie') || theme.includes('formal')) {
-    if (size === 'large') {
-      const rec = { ...STYLE_TEMPLATES.large_tuxedo };
-      rec.notes = `For ${dogName}: ` + rec.notes;
-      return rec;
-    }
-    const rec = { ...STYLE_TEMPLATES.classic_bow };
-    rec.notes = `For ${dogName}: ` + rec.notes;
-    return rec;
-  }
-  if (size === 'small') {
-    const rec = { ...STYLE_TEMPLATES.small_suit };
-    rec.notes = `For ${dogName}: ` + rec.notes;
-    return rec;
-  }
-  const rec = { ...STYLE_TEMPLATES.large_tuxedo };
-  rec.notes = `For ${dogName}: ` + rec.notes;
-  return rec;
-}
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Our golden retriever walked down the aisle perfectly. The handler was incredible — she managed Winston better than we could have dreamed. Zero stress, pure joy.",
-    author: 'Sarah & James T.',
-    event: 'Estate Wedding, Napa Valley',
-    rating: 5,
+    highlighted: true,
   },
   {
-    quote:
-      "I've planned 200+ weddings and Bark & Bow is the only vendor I trust for dogs. The tuxedo fitting, the grooming, the day-of handling — it's genuinely turnkey.",
-    author: 'Michelle R.',
-    event: 'Senior Wedding Planner, NYC',
-    rating: 5,
-  },
-  {
-    quote:
-      "Duchess wore the most exquisite little gown. The photo shoot images are the ones we look at every day. Worth every dollar of the Premiere package.",
-    author: 'Emily & Connor B.',
-    event: 'Garden Wedding, Charleston',
-    rating: 5,
+    name: 'Premium Spa',
+    price: 95,
+    description: 'The ultimate pampering experience.',
+    features: [
+      'Everything in Standard',
+      'Deep conditioning treatment',
+      'Teeth brushing',
+      'Paw balm massage',
+      'Cologne finish',
+    ],
   },
 ];
