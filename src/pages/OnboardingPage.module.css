@@ -1,0 +1,175 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-brand-50) 0%, var(--color-gold-50) 50%, #fff 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  padding: var(--space-6);
+  flex: 1;
+}
+
+.header {
+  padding: var(--space-4) 0 var(--space-8);
+}
+
+.logoBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-brand-600);
+  font-size: 1.25rem;
+}
+
+.formWrapper {
+  background: #fff;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stepLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stepIcon {
+  width: 52px;
+  height: 52px;
+  background: var(--color-brand-50);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+  line-height: 1.2;
+}
+
+.stepSub {
+  font-size: 1rem;
+  color: var(--color-neutral-500);
+  line-height: 1.6;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.painPointGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.painCard {
+  text-align: left;
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.painCard:hover {
+  border-color: var(--color-brand-200);
+  background: var(--color-brand-50);
+}
+
+.painCardActive {
+  border-color: var(--color-brand-400);
+  background: var(--color-brand-50);
+  box-shadow: 0 0 0 2px var(--color-brand-100);
+}
+
+.painLabel {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-neutral-900);
+  margin-bottom: 4px;
+}
+
+.painDesc {
+  font-size: 0.8rem;
+  color: var(--color-neutral-500);
+}
+
+.errorText {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.packagePreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-brand-50);
+  border: 1.5px solid var(--color-brand-200);
+  border-radius: var(--radius-md);
+}
+
+.packagePreviewText {
+  font-size: 0.9375rem;
+  color: var(--color-neutral-700);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .formWrapper {
+    padding: var(--space-6);
+  }
+  .painPointGrid {
+    grid-template-columns: 1fr;
+  }
+}
